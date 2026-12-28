@@ -358,19 +358,19 @@ else
     fi
 fi
 
-# Install Folx
-if brew list --cask | grep -q "folx"; then
-    echo "Folx is already installed."
+# Install JDownloader
+if brew list --cask | grep -q "jdownloader"; then
+    echo "JDownloader is already installed."
 else
-    echo "Folx is not installed. Proceeding with installation..."
-    echo "Installing Folx via Homebrew..."
-    brew install --cask folx
+    echo "JDownloader is not installed. Proceeding with installation..."
+    echo "Installing JDownloader via Homebrew..."
+    brew install --cask jdownloader
 
     # Verify installation
-    if brew list --cask | grep -q "folx"; then
-        echo "Folx has been successfully installed."
+    if brew list --cask | grep -q "jdownloader"; then
+        echo "JDownloader has been successfully installed."
     else
-        echo "Failed to install Folx via Homebrew. Please try again."
+        echo "Failed to install JDownloader via Homebrew. Please try again."
         exit 1
     fi
 fi
