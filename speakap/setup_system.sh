@@ -459,3 +459,20 @@ else
         exit 1
     fi
 fi
+
+# Install Markdown Preview
+if brew list --cask | grep -q "markdown-preview"; then
+    echo "Markdown Preview is already installed."
+else
+    echo "Markdown Preview is not installed. Proceeding with installation..."
+    echo "Installing Markdown Preview via Homebrew..."
+    brew install --cask markdown-preview
+
+    # Verify installation
+    if brew list --cask | grep -q "markdown-preview"; then
+        echo "Markdown Preview has been successfully installed."
+    else
+        echo "Failed to install Markdown Preview via Homebrew. Please try again."
+        exit 1
+    fi
+fi
