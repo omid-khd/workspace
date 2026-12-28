@@ -408,7 +408,6 @@ else
         exit 1
     fi
 fi
-fi
 
 # Install glow
 if brew list --cask | grep -q "glow"; then
