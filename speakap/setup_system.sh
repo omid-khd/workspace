@@ -476,3 +476,20 @@ else
         exit 1
     fi
 fi
+
+# Install The Unarchiver
+if brew list --cask | grep -q "the-unarchiver"; then
+    echo "The Unarchiver is already installed."
+else
+    echo "The Unarchiver is not installed. Proceeding with installation..."
+    echo "Installing The Unarchiver via Homebrew..."
+    brew install --cask the-unarchiver
+
+    # Verify installation
+    if brew list --cask | grep -q "the-unarchiver"; then
+        echo "The Unarchiver has been successfully installed."
+    else
+        echo "Failed to install The Unarchiver via Homebrew. Please try again."
+        exit 1
+    fi
+fi
