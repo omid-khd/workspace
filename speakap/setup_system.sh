@@ -425,3 +425,20 @@ else
         exit 1
     fi
 fi
+
+# Install VSCode
+if brew list --cask | grep -q "visual-studio-code"; then
+    echo "Visual Studio Code is already installed."
+else
+    echo "Visual Studio Code is not installed. Proceeding with installation..."
+    echo "Installing Visual Studio Code via Homebrew..."
+    brew install --cask visual-studio-code
+
+    # Verify installation
+    if brew list --cask | grep -q "visual-studio-code"; then
+        echo "Visual Studio Code has been successfully installed."
+    else
+        echo "Failed to install Visual Studio Code via Homebrew. Please try again."
+        exit 1
+    fi
+fi
