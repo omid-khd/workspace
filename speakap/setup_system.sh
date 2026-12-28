@@ -442,3 +442,20 @@ else
         exit 1
     fi
 fi
+
+# Install Docker Desktop
+if brew list --cask | grep -q "docker-desktop"; then
+    echo "Docker Desktop is already installed."
+else
+    echo "Docker Desktop is not installed. Proceeding with installation..."
+    echo "Installing Docker Desktop via Homebrew..."
+    brew install --cask docker-desktop
+
+    # Verify installation
+    if brew list --cask | grep -q "docker-desktop"; then
+        echo "Docker Desktop has been successfully installed."
+    else
+        echo "Failed to install Docker Desktop via Homebrew. Please try again."
+        exit 1
+    fi
+fi
